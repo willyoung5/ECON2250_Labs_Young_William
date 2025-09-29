@@ -1,4 +1,17 @@
 ---
+usethis::use_git_config( user.name = "Your Name", user.email = "your_email@domain.com"
+
+system("where git")
+
+system('git config --list --show-origin')
+
+system('git config --local user.name "USERNAME HERE"') system('git config --local user.email "EMAIL HERE"')
+
+system('git config --get user.name', intern = TRUE) system('git config --get user.email', intern = TRUE)
+
+system("git add -A") system('git commit -m "Initial commit"') system("git branch -M main")
+
+system("git log --oneline -1", intern = TRUE) system("git branch --show-current", intern = TRUE)---
 title: "Lab 03: Descriptive Statistics and Visualization "
 author: Maghfira Ramadhani
 date: "2025-09-24"
@@ -75,7 +88,7 @@ Now, we are going to our own GitHub repository from this existing R projects. Fo
 usethis::create_github_token()
 ```
 
-5.  33Set your GitHub credentials \AddToHookNext{env/Highlighting/begin}{\small}
+5.  Set your GitHub credentials \AddToHookNext{env/Highlighting/begin}{\small}
 
 ```{r, echo=T, eval=F}
 #| label: set github cred
@@ -396,6 +409,24 @@ There is website that host a collection of beautiful charts you might want to vi
 
 ```{r, echo=T, eval=T}
 #| label: r graph gallery replication 1
+library(ggplot2)
+library(dplyr)
+
+# Build dataset with different distributions
+data1 <- data.frame(
+  type=c(rep("variable 1", 1000), rep("variable 2", 1000)),
+  value=c(rnorm(1000), rnorm(1000, mean=4))
+)
+
+# Plot
+p <- data1 %>%
+  ggplot(aes(x=value, fill=type)) +
+  geom_histogram(color="#e9ecef", alpha=0.6, position="identity", bins=30) +
+  scale_fill_manual(values=c("#69b3a2", "#404080")) +
+  theme_minimal() +
+  labs(fill="")
+
+p
 
 ```
 
@@ -403,7 +434,11 @@ There is website that host a collection of beautiful charts you might want to vi
 
 ```{r, echo=T, eval=T}
 #| label: r graph gallery replication 2
+# The mtcars dataset:
+data2 <- as.matrix(mtcars)
 
+# Default Heatmap
+heatmap(data2)
 ```
 
 # Wrapping up
@@ -439,7 +474,7 @@ To submit your assignment:
 # Grading
 
 | Component                                                          | Points |
-|:------------------------------------------------------|:----------------|
+|:-------------------------------------------------------------------|:-------|
 | Exercise 1                                                         | 5      |
 | Exercise 2                                                         | 5      |
 | Exercise 3                                                         | 80     |
